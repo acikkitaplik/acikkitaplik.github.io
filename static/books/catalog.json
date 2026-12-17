@@ -1,5 +1,205 @@
 [
   {
+    "id": "b54ec855-02af-501e-ae34-f39b9ab1ae7c",
+    "rev": 1,
+    "title": "Çakmak",
+    "slug": "cakmak",
+    "firstYear": "1917",
+    "publicationYear": "2026",
+    "genre": "Öykü",
+    "author": "Ömer Seyfettin",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=166552",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=166552 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Metin yeniden dizildi, yazım ve noktalama düzenlendi.",
+    "notice": "Tek öykü. Referans baskı: Ömer Seyfettin, Bütün Hikâyeleri, Yapı Kredi Yayınları, 2019, s. 574 (ISBN 9789750819445).",
+    "editions": [
+      {
+        "title": "Bütün Hikâyeleri",
+        "publisher": "Yapı Kredi Yayınları",
+        "year": "2019",
+        "isbn": "9789750819445",
+        "url": "https://images.ykykultur.com.tr/upload/document/e32c1cff-6c38-4186-b08b-4a21246b2868.pdf",
+        "role": "reference"
+      }
+    ],
+    "words": 1019,
+    "cover": true
+  },
+  {
+    "id": "a0e6754d-806b-54f4-8a55-d58ab033407e",
+    "rev": 1,
+    "title": "Binecek Şey",
+    "slug": "binecek-sey",
+    "firstYear": "1917",
+    "publicationYear": "2026",
+    "genre": "Öykü",
+    "author": "Ömer Seyfettin",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=152121",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=152121 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Metin yeniden dizildi, yazım ve noktalama düzenlendi. Açıklama notları çıkarıldı.",
+    "notice": "Tek öykü. Referans baskı: Ömer Seyfettin, Bütün Hikâyeleri, Yapı Kredi Yayınları, 2019, s. 550 (ISBN 9789750819445).",
+    "editions": [
+      {
+        "title": "Bütün Hikâyeleri",
+        "publisher": "Yapı Kredi Yayınları",
+        "year": "2019",
+        "isbn": "9789750819445",
+        "url": "https://images.ykykultur.com.tr/upload/document/e32c1cff-6c38-4186-b08b-4a21246b2868.pdf",
+        "role": "reference"
+      }
+    ],
+    "words": 1391,
+    "cover": true
+  },
+  {
+    "id": "2410bba3-2c27-57f6-b2f6-2c4f7273e18d",
+    "rev": 1,
+    "title": "Rüşvet",
+    "slug": "rusvet",
+    "firstYear": "1919",
+    "publicationYear": "2026",
+    "genre": "Öykü",
+    "author": "Ömer Seyfettin",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=168171",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=168171 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Metin yeniden dizildi, yazım ve noktalama düzenlendi.",
+    "notice": "Tek öykü. Referans baskı: Ömer Seyfettin, Bütün Hikâyeleri, Yapı Kredi Yayınları, 2019, s. 873 (ISBN 9789750819445).",
+    "editions": [
+      {
+        "title": "Bütün Hikâyeleri",
+        "publisher": "Yapı Kredi Yayınları",
+        "year": "2019",
+        "isbn": "9789750819445",
+        "url": "https://images.ykykultur.com.tr/upload/document/e32c1cff-6c38-4186-b08b-4a21246b2868.pdf",
+        "role": "reference"
+      }
+    ],
+    "words": 524,
+    "cover": true
+  },
+  {
+    "id": "73d58c58-fcd1-57a5-90ae-c631dd1f9b91",
+    "rev": 1,
+    "title": "İlk Cinayet",
+    "slug": "ilk-cinayet",
+    "firstYear": "1919",
+    "publicationYear": "2026",
+    "genre": "Öykü",
+    "author": "Ömer Seyfettin",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=162960",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=162960 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Metin yeniden dizildi, yazım ve noktalama düzenlendi.",
+    "notice": "Tek öykü. Referans baskı: Ömer Seyfettin, Bütün Hikâyeleri, Yapı Kredi Yayınları, 2019, s. 1141 (ISBN 9789750819445).",
+    "editions": [
+      {
+        "title": "Bütün Hikâyeleri",
+        "publisher": "Yapı Kredi Yayınları",
+        "year": "2019",
+        "isbn": "9789750819445",
+        "url": "https://images.ykykultur.com.tr/upload/document/e32c1cff-6c38-4186-b08b-4a21246b2868.pdf",
+        "role": "reference"
+      }
+    ],
+    "words": 664,
+    "cover": true
+  },
+  {
+    "id": "450915c0-bfb2-56e2-aaff-c067545c92d1",
+    "rev": 1,
+    "title": "Kurumuş Ağaçlar",
+    "slug": "kurumus-agaclar",
+    "firstYear": "1920",
+    "publicationYear": "2026",
+    "genre": "Öykü",
+    "author": "Ömer Seyfettin",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=151669",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=151669 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Metin yeniden dizildi, yazım ve noktalama düzenlendi.",
+    "notice": "Tek öykü. Referans baskı: Ömer Seyfettin, Bütün Hikâyeleri, Yapı Kredi Yayınları, 2019, s. 1325 (ISBN 9789750819445).",
+    "editions": [
+      {
+        "title": "Bütün Hikâyeleri",
+        "publisher": "Yapı Kredi Yayınları",
+        "year": "2019",
+        "isbn": "9789750819445",
+        "url": "https://images.ykykultur.com.tr/upload/document/e32c1cff-6c38-4186-b08b-4a21246b2868.pdf",
+        "role": "reference"
+      }
+    ],
+    "words": 871,
+    "cover": true
+  },
+  {
+    "id": "5daf5b0b-b04c-5bdf-b9f8-6bd2ec558a60",
+    "rev": 1,
+    "title": "İffet",
+    "slug": "iffet",
+    "firstYear": "1920",
+    "publicationYear": "2026",
+    "genre": "Öykü",
+    "author": "Ömer Seyfettin",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=140889",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=140889 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Metin yeniden dizildi, yazım ve noktalama düzenlendi.",
+    "notice": "Tek öykü. Referans baskı: Ömer Seyfettin, Bütün Hikâyeleri, Yapı Kredi Yayınları, 2019, s. 1384 (ISBN 9789750819445).",
+    "editions": [
+      {
+        "title": "Bütün Hikâyeleri",
+        "publisher": "Yapı Kredi Yayınları",
+        "year": "2019",
+        "isbn": "9789750819445",
+        "url": "https://images.ykykultur.com.tr/upload/document/e32c1cff-6c38-4186-b08b-4a21246b2868.pdf",
+        "role": "reference"
+      }
+    ],
+    "words": 162,
+    "cover": true
+  },
+  {
+    "id": "a1e6f117-beb9-575f-8bda-832021516fab",
+    "rev": 1,
+    "title": "Çirkinliğin Esrarı",
+    "slug": "cirkinligin-esrari",
+    "firstYear": "1919",
+    "publicationYear": "2026",
+    "genre": "Öykü",
+    "author": "Ömer Seyfettin",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=153311",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=153311 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Metin yeniden dizildi, yazım ve noktalama düzenlendi. Açıklama notları çıkarıldı.",
+    "notice": "Tek öykü. Referans baskı: Ömer Seyfettin, Bütün Hikâyeleri, Yapı Kredi Yayınları, 2019, s. 1276 (ISBN 9789750819445).",
+    "editions": [
+      {
+        "title": "Bütün Hikâyeleri",
+        "publisher": "Yapı Kredi Yayınları",
+        "year": "2019",
+        "isbn": "9789750819445",
+        "url": "https://images.ykykultur.com.tr/upload/document/e32c1cff-6c38-4186-b08b-4a21246b2868.pdf",
+        "role": "reference"
+      }
+    ],
+    "words": 1542,
+    "cover": true
+  },
+  {
+    "id": "07cb2d6a-a054-572b-91ae-6200104a9cd0",
+    "rev": 1,
+    "title": "Bir Kayışın Tesiri",
+    "slug": "bir-kayisin-tesiri",
+    "firstYear": "1919",
+    "publicationYear": "2026",
+    "genre": "Öykü",
+    "author": "Ömer Seyfettin",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=141198",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=141198 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Metin yeniden dizildi, yazım ve noktalama düzenlendi.",
+    "notice": "Tek öykü. Referans baskı: Ömer Seyfettin, Bütün Hikâyeleri, Yapı Kredi Yayınları, 2019, s. 919 (ISBN 9789750819445).",
+    "editions": [
+      {
+        "title": "Bütün Hikâyeleri",
+        "publisher": "Yapı Kredi Yayınları",
+        "year": "2019",
+        "isbn": "9789750819445",
+        "url": "https://images.ykykultur.com.tr/upload/document/e32c1cff-6c38-4186-b08b-4a21246b2868.pdf",
+        "role": "reference"
+      }
+    ],
+    "words": 552,
+    "cover": true
+  },
+  {
     "id": "c393a880-a324-5fb3-8adc-ed008327443a",
     "rev": 1,
     "title": "Kürk Mantolu Madonna",
