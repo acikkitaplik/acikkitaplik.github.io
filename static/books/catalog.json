@@ -1,5 +1,16 @@
 [
   {
+    "title": "Şıpsevdi",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Roman",
+    "slug": "sipsevdi",
+    "id": "f1d24827-4e03-431c-82aa-d8a6641565c8",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "words": 108615
+  },
+  {
     "title": "Felâtun Bey ile Râkım Efendi",
     "author": "Ahmed Midhat Efendi",
     "genre": "Roman",
