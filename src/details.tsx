@@ -8,6 +8,16 @@ export type BookEntry=Bibliography & {
 export const workKey=(b:BookEntry)=>b.workId || b.author.trim()+'|'+b.title.trim()
 export const bookLink=(b:BookEntry)=>'#/kitap/'+encodeURIComponent(b.slug||b.id)
 const people:Record<string,{slug:string;dates:string;bio:string;url:string;free:number}>={
+  'Ahmet Haşim':{
+    slug:'ahmet-hasim',dates:'1887–1933',free:2004,
+    bio:'Bağdat’ta doğdu. Şiirlerinde renk ve ses üzerinde durdu. Bize Göre’de İstanbul’un gündelik hayatını, Frankfurt Seyahatnamesi’nde tedavi için gittiği Almanya’da gördüklerini anlattı.',
+    url:'https://islamansiklopedisi.org.tr/ahmed-hasim'
+  },
+  'Orhan Veli Kanık':{
+    slug:'orhan-veli-kanik',dates:'1914–1950',free:2021,
+    bio:'İstanbul’da doğdu. Melih Cevdet Anday ve Oktay Rifat’la birlikte Garip’i yayımladı. Şiirlerinde sokakta duyulan konuşmalara, İstanbul’un seslerine ve geçim derdine yer verdi.',
+    url:'https://islamansiklopedisi.org.tr/kanik-orhan-veli'
+  },
   'Mehmet Emin Yurdakul':{
     slug:'mehmet-emin-yurdakul',dates:'1869–1944',free:2015,
     bio:'İstanbul’da doğdu. Hece ölçüsüyle yazdığı şiirlerde gündelik konuşmanın sesine yer verdi. Türk Sazı’nda çiftçilerin, işçilerin ve çocukların hayatlarını anlattı.',
