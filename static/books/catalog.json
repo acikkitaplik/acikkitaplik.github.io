@@ -413,5 +413,53 @@
     "cover": true,
     "pdf": true,
     "words": 37667
+  },
+  {
+    "title": "Eşkıya İninde",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Roman",
+    "slug": "eskiya-ininde",
+    "id": "1f10c7ee-cd94-5f3b-9225-56aa5a97798e",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "pdf": true,
+    "words": 63990
+  },
+  {
+    "title": "Kesik Baş",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Roman",
+    "slug": "kesik-bas",
+    "id": "c45ec2b1-b621-5bb5-947b-6644ff3bf0e4",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "pdf": true,
+    "words": 37953
+  },
+  {
+    "title": "Utanmaz Adam",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Roman",
+    "slug": "utanmaz-adam",
+    "id": "6aa6e452-f85b-5e1a-bd22-ec9cfa02a498",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "pdf": true,
+    "words": 76107
+  },
+  {
+    "title": "Henüz On Yedi Yaşında",
+    "author": "Ahmed Midhat Efendi",
+    "genre": "Roman",
+    "slug": "henuz-on-yedi-yasinda",
+    "id": "04dbe29c-f650-580b-9d5e-7ae3dafff878",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "pdf": true,
+    "words": 58776
   }
 ]
