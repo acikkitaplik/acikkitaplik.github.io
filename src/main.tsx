@@ -12,7 +12,6 @@ import {
   LayoutGrid,
   List,
   Search,
-  SlidersHorizontal,
   X,
 } from 'lucide-react'
 import { Brand } from './shared'
@@ -37,7 +36,8 @@ function Library({route,id}:{route:string;id?:string}) {
   const [q, query] = useState('')
   const [genre, filter] = useState('')
   const [sort, order] = useState('')
-  const [list, view] = useState(false)
+  const [list, view] = useState(() => localStorage.getItem('acik-view') === 'list')
+  useEffect(() => { localStorage.setItem('acik-view', list ? 'list' : 'grid') }, [list])
   const [loaded,ready]=useState(false)
   const works=books.filter((b,i)=>books.findIndex(other=>workKey(other)===workKey(b))===i)
   const selected=route==='kitap'?books.find(b=>b.id===id||b.slug===id):undefined
@@ -66,6 +66,9 @@ function Library({route,id}:{route:string;id?:string}) {
     update(a)
     localStorage.setItem('acik-saved', JSON.stringify(a))
   }
+  const genres = [...new Set(works.map(b => b.genre))].sort((a,b) => a.localeCompare(b,'tr'))
+  const quickGenres = ['Roman', 'Öykü', 'Şiir'].filter(g => genres.includes(g))
+  const moreGenres = genres.filter(g => !quickGenres.includes(g))
   const shown = works.filter(
     (b) =>
       (!person || b.author===person) &&
@@ -79,6 +82,7 @@ function Library({route,id}:{route:string;id?:string}) {
     return (
       <button
         title={on ? 'Listemden çıkar' : 'Listeme ekle'}
+        aria-label={b.title + (on ? ' – Listemden çıkar' : ' – Listeme ekle')}
         aria-pressed={on}
         className="icon bookmark"
         onClick={() => toggle(b.id)}
@@ -124,12 +128,13 @@ function Library({route,id}:{route:string;id?:string}) {
               <br />
               <i>herkese açık.</i>
             </h1>
-            <p>Telif süresi dolmuş Türkçe eserleri keşfet, ücretsiz oku.</p>
+            <p>Ücretsiz oku veya EPUB olarak indir.</p>
             <label className="search">
               <Search />
               <input
                 type="search"
-                placeholder="Kitap veya yazar ara..."
+                aria-label="Kitap veya yazar ara"
+                placeholder="Kitap veya yazar ara…"
                 value={q}
                 onChange={(e) => query(e.target.value)}
               />
@@ -188,26 +193,15 @@ function Library({route,id}:{route:string;id?:string}) {
         ) : (
           <>
             {person && <AuthorBio name={person}/>}
-            <div className="toolbar">
-              <h2>
-                {person?'Eserleri':fav ? 'Okuma listem' : (q && !fav) || genre ? 'Sonuçlar' : 'Tüm kitaplar'}
+            <div className="toolbar catalog-tools">
+              <h2 aria-live="polite">
+                {person?'Eserleri':fav ? 'Okuma listem' : q.trim() ? 'Sonuçlar' : 'Kitaplar'}
                 <small>{shown.length}</small>
               </h2>
               <div className="controls">
-                {!person&&<label className="picker">
-                  <SlidersHorizontal />
-                  {genre || 'Tüm türler'}
-                  <ChevronDown />
-                  <select aria-label="Tür" value={genre} onChange={(e) => filter(e.target.value)}>
-                    <option value="">Tüm türler</option>
-                    {[...new Set(books.map((b) => b.genre))].map((g) => (
-                      <option key={g}>{g}</option>
-                    ))}
-                  </select>
-                </label>}
                 <label className="picker">
                   <ArrowDownAZ />
-                  {sort === 'title' ? 'Kitap adı' : sort === 'author' ? 'Yazar adı' : 'Sırala'}
+                  <span>{sort === 'title' ? 'Kitap adı' : sort === 'author' ? 'Yazar adı' : 'Sırala'}</span>
                   <ChevronDown />
                   <select aria-label="Sırala" value={sort} onChange={(e) => order(e.target.value)}>
                     <option value="">Varsayılan</option>
@@ -216,30 +210,49 @@ function Library({route,id}:{route:string;id?:string}) {
                   </select>
                 </label>
                 <div className="switch">
-                  <button className={!list ? 'on' : ''} aria-label="Izgara" onClick={() => view(false)}>
+                  <button className={!list ? 'on' : ''} aria-pressed={!list} aria-label="Izgara" onClick={() => view(false)}>
                     <LayoutGrid />
                   </button>
-                  <button className={list ? 'on' : ''} aria-label="Liste" onClick={() => view(true)}>
+                  <button className={list ? 'on' : ''} aria-pressed={list} aria-label="Liste" onClick={() => view(true)}>
                     <List />
                   </button>
                 </div>
               </div>
             </div>
+            {!person && genres.length > 0 && (
+              <div className="genre-nav" role="group" aria-label="Kitap türleri">
+                {['', ...quickGenres].map(g => (
+                  <button key={g} aria-pressed={genre===g} onClick={()=>filter(g)}>
+                    {g || 'Tümü'}
+                  </button>
+                ))}
+                {moreGenres.length > 0 && (
+                  <label className={moreGenres.includes(genre) ? 'more active' : 'more'}>
+                    {moreGenres.includes(genre) ? genre : <>Diğer<span> türler</span></>} <ChevronDown />
+                    <select aria-label="Diğer türler" value={moreGenres.includes(genre) ? genre : ''}
+                      onChange={e=>filter(e.target.value)}>
+                      <option disabled value="">Diğer türler</option>
+                      {moreGenres.map(g=><option key={g}>{g}</option>)}
+                    </select>
+                  </label>
+                )}
+              </div>
+            )}
             <div className={list ? 'shelf rows' : 'shelf'}>
               {shown.map((b) => (
                 <article key={b.id}>
-                  <a className="open" href={bookLink(b)}>
+                  <div className="open">
                     <Cover book={b} />
                     <div className="booktext">
-                      <h3>{b.title}</h3>
-                      <span>{b.author}</span>
+                      <h3><a href={bookLink(b)}>{b.title}</a></h3>
+                      <a className="book-author" href={authorLink(b.author)}>{b.author}</a>
                       {list && (
                         <span>
                           {b.genre} · EPUB
                         </span>
                       )}
                     </div>
-                  </a>
+                  </div>
                   {saveButton(b)}
                 </article>
               ))}

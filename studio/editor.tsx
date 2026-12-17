@@ -11,6 +11,9 @@ import {
   ChevronLeft,
   ChevronRight,
   CloudCheck,
+  LockKeyhole,
+  ScanText,
+  TextCursorInput,
   Download,
   Eye,
   EyeOff,
@@ -79,7 +82,7 @@ function Header() {
     <header className="site">
       <div className="wrap bar">
         <Brand href="../" />
-        <span className="tag">Yerel yayın aracı</span>
+        <a href="../" className="library-link"><ArrowLeft /> Kütüphaneye dön</a>
       </div>
     </header>
   )
@@ -98,6 +101,7 @@ function Import({ close, refresh }: { close: () => void; refresh: () => void }) 
   const [error, err] = useState(''),
     [busy, setBusy] = useState(false)
   const [progress,report]=useState('')
+  const [isEpub, setEpub]=useState(false)
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setBusy(true)
@@ -118,7 +122,7 @@ function Import({ close, refresh }: { close: () => void; refresh: () => void }) 
       <form className="form" onSubmit={submit}>
         <label>
           PDF veya EPUB · En fazla 100 MB
-          <input required name="file" type="file" accept=".pdf,.epub,application/pdf,application/epub+zip" />
+          <input required name="file" type="file" onChange={e=>setEpub(/\.epub$/i.test(e.target.files?.[0]?.name || ''))} accept=".pdf,.epub,application/pdf,application/epub+zip" />
         </label>
         <label>
           Kitap adı
@@ -128,12 +132,14 @@ function Import({ close, refresh }: { close: () => void; refresh: () => void }) 
           Yazar
           <input required name="author" maxLength={160} />
         </label>
-        <label className="check">
+        {!isEpub && <label className="check">
           <input type="checkbox" name="force" />
-          Tüm sayfalarda Türkçe OCR kullan
-        </label>
+          Her PDF sayfasında metin tanımayı (OCR) kullan
+        </label>}
         <span className="muted">
-          Taranmış PDF’lerde OCR otomatik çalışır. EPUB’dan yalnızca metin alınır ve yeni bir EPUB hazırlanır. Dosya bu cihazda işlenir.
+          {isEpub
+            ? 'EPUB’dan yalnızca metin alınır. Özgün kapak, görseller ve sayfa düzeni aktarılmaz.'
+            : 'Taranmış sayfalarda metin tanıma otomatik çalışır. Bu seçeneği yalnızca PDF’den çıkan metin bozuksa kullanın.'}
         </span>
         {error && <p role="alert">{error}</p>}
         <button disabled={busy} className="btn primary">
@@ -188,55 +194,95 @@ export function Desk() {
     <>
       <Header />
       <main className="wrap desk">
-        <div className="toolbar">
-          <h1>Yayın atölyesi</h1>
-          <button className="btn primary" onClick={() => open(true)}>
-            <Plus />
-            PDF veya EPUB aç
-          </button>
-        </div>
-        <div className="intro">
-          <div>
-            <h2>EPUB hazırla</h2>
-            <p>
-              Kaynak sayfayı metinle karşılaştırın, dipnotları ve önsözleri gözden geçirin. Dizgiyi
-              ayarlayıp kitabı yayına hazırlayın. Dosyalar bu tarayıcıda kalır. Site verilerini silmeden önce EPUB yedeğinizi indirin.
-            </p>
-            <p role="status" className="muted">{offline}</p>
-            <button className="btn" disabled={busy} onClick={sample}>
-              {busy ? progress || 'Hazırlanıyor…' : 'Örnek PDF ile dene'}
-              <ArrowRight />
-            </button>
-          </div>
-        </div>
-        <h2>
-          Projeler <small>{projects?.length ?? 0}</small>
-        </h2>
-        {error && <p role="alert">{error}</p>}
-        {projects?.map((p) => (
-          <div key={p.id} className="project panel">
-            <FileText />
-            <div>
-              <h3><a href={'#/editor/'+p.id}>{p.title}</a></h3>
-              <span>
-                {p.author} · {p.total} sayfa
-              </span>
+        <section className="studio-start" aria-labelledby="studio-title">
+          <div className="start-copy">
+            <div className="studio-label">Yayın atölyesi</div>
+            <h1 id="studio-title">Kendi e‑kitabınızı hazırlayın</h1>
+            <p>PDF veya EPUB dosyanızı açın, metni düzenleyin ve sayfa düzenini önizleyin.
+              Kitabınızı EPUB olarak indirin.</p>
+            <div className="start-actions">
+              <button className="btn primary" disabled={busy} onClick={() => open(true)}>
+                <Upload /> PDF veya EPUB aç
+              </button>
+              <button className="btn" disabled={busy} onClick={sample}>
+                {busy ? <><LoaderCircle /> {progress || 'Hazırlanıyor…'}</> : <>Örnek PDF ile dene <ArrowRight /></>}
+              </button>
             </div>
-            <button className="btn" onClick={async()=>{
-              if(confirm('“'+p.title+'” ve kayıt geçmişi bu tarayıcıdan silinsin mi?')){
-                try{await removeProject(p.id);refresh()}catch(e){err((e as Error).message)}
-              }
-            }}>Sil</button>
-            <a className="btn" href={'#/editor/'+p.id}>Aç <ChevronRight/></a>
+            <div className="local-note"><LockKeyhole /> Dosyanız cihazınızda işlenir ve internette yayımlanmaz.</div>
           </div>
-        ))}
-        {!projects?.length && !error && (
-          <p className="muted">
-            {projects
-              ? 'İlk projeniz için bir PDF veya EPUB açın veya üç sayfalık örneği deneyin.'
-              : 'Yükleniyor…'}
-          </p>
-        )}
+          <div className="studio-example" aria-hidden="true">
+            <div className="sample-page">
+              <strong>Önsöz</strong>
+              Elinizdeki küçük anlatı, bir sabah vapurunu bekleyen iki yolcunun hikâyesidir.
+              <div>Bu baskıya eklediğimiz açıklamaları sayfa altlarında bulabilirsiniz.</div>
+              <small>1</small>
+            </div>
+            <div className="sample-book">
+              <span>Öykü</span>
+              <strong>İskelede<br/>Bir Sabah</strong>
+              <div className="sample-scene" />
+              <span>Açık Kitaplık</span>
+            </div>
+          </div>
+        </section>
+        {error && <p role="alert">{error}</p>}
+        {projects?.length ? <section className="desk-projects">
+          <h2>Projelerim <small>{projects.length}</small></h2>
+          <p className="muted">Bu tarayıcıda kaydedilen çalışmalarınıza kaldığınız yerden devam edin.</p>
+          {projects.map((p) => (
+            <div key={p.id} className="project panel">
+              <FileText />
+              <div>
+                <h3><a href={'#/editor/'+p.id}>{p.title}</a></h3>
+                <span>
+                  {p.author} · {p.total} sayfa
+                </span>
+              </div>
+              <button className="btn" onClick={async()=>{
+                if(confirm('“'+p.title+'” ve kayıt geçmişi bu tarayıcıdan silinsin mi?')){
+                  try{await removeProject(p.id);refresh()}catch(e){err((e as Error).message)}
+                }
+              }}>Sil</button>
+              <a className="btn primary" href={'#/editor/'+p.id}>Aç <ChevronRight/></a>
+            </div>
+          ))}
+        </section> : null}
+        <section className="studio-guide">
+          <h2>Nasıl çalışır?</h2>
+          <ol>
+            <li>
+              <ScanText />
+              <h3>1. Metni içe alın</h3>
+              <p>Taranmış PDF’lerde yazılar otomatik tanınır. EPUB’dan yalnızca metin alınır. Dosyanız yoksa üç sayfalık örnekle başlayabilirsiniz.</p>
+            </li>
+            <li>
+              <TextCursorInput />
+              <h3>2. Düzenleyin ve önizleyin</h3>
+              <p>Metni aslıyla karşılaştırın, hataları düzeltin ve bölüm başlıklarını işaretleyin. Yazı tipini ve satır aralığını önizlemede deneyin.</p>
+            </li>
+            <li>
+              <Download />
+              <h3>3. Kitabınızı indirin</h3>
+              <p>İstediğiniz zaman “Taslak EPUB indir” düğmesini kullanın. Kitabı yayına hazırlıyorsanız hak ve sayfa kontrollerini de tamamlayın.</p>
+            </li>
+          </ol>
+        </section>
+        <section className="studio-help">
+          <h2>Sık sorulan sorular</h2>
+          <details>
+            <summary>Projelerim nerede saklanır?</summary>
+            <p>Projeler yalnızca bu cihazdaki tarayıcı profilinize kaydedilir. Editörü aynı tarayıcıda açtığınızda “Projelerim” bölümünden devam edebilirsiniz. Site verilerini silmeden önce EPUB dosyanızı indirin.</p>
+          </details>
+          <details>
+            <summary>Hangi dosyaları açabilirim?</summary>
+            <p>En fazla 100 MB boyutunda PDF veya EPUB dosyası açabilirsiniz. PDF’ler için sınır 1.000 sayfadır. EPUB’un kapağı, görselleri ve özgün sayfa düzeni aktarılmaz.</p>
+          </details>
+          <details>
+            <summary>Kitabım Açık Kitaplık’ta görünür mü?</summary>
+            <p>Hayır. “Yayın” sekmesinde hazırladığınız paket de yalnızca cihazınıza indirilir. Paket, EPUB dosyasını, tarayıcıda okunabilen bir HTML sayfasını ve katalog kaydını içerir.</p>
+          </details>
+          <p role="status" className="offline-status"><CloudCheck /> {offline}</p>
+        </section>
       </main>
       {upload && <Import close={() => open(false)} refresh={refresh} />}
     </>

@@ -227,18 +227,14 @@ nav .active:after,
   border-radius: 7px;
   flex: none;
 }
-.hero,
-.intro {
+.hero {
   position: relative;
   background: #faf2e2;
   isolation: isolate;
   overflow: hidden;
-}
-.hero {
   border-bottom: 1px solid #e7e1d6;
 }
-.scene,
-.intro:before {
+.scene {
   position: absolute;
   inset: 0 0 0 auto;
   width: 65%;
@@ -247,7 +243,7 @@ nav .active:after,
   z-index: -1;
 }
 .hero .wrap {
-  padding: clamp(42px, 3.65vw, 65px) 0 clamp(44px, 3.8vw, 70px);
+  padding: clamp(32px, 3vw, 52px) 0;
 }
 .hero h1 {
   font-weight: 550;
@@ -262,7 +258,7 @@ nav .active:after,
 .hero p {
   font-size: clamp(15px, 1.22vw, 19px);
   color: #434842;
-  margin: 18px 0 26px;
+  margin: 14px 0 21px;
   letter-spacing: -0.015em;
 }
 .search {
@@ -297,7 +293,7 @@ nav .active:after,
   display: none;
 }
 .catalog {
-  padding: 42px 0 78px;
+  padding: 32px 0 78px;
   min-height: 45vh;
 }
 .toolbar {
@@ -348,6 +344,57 @@ nav .active:after,
 }
 .switch button.on svg {
   stroke-width: 2.3;
+}
+.genre-nav {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.genre-nav button, .genre-nav .more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 550;
+  color: #465a53;
+  border-radius: 20px;
+  padding: 7px 16px;
+}
+.genre-nav :is(button, .more):hover { background: #edf1ec }
+.genre-nav button[aria-pressed=true], .genre-nav .more.active {
+  color: white;
+  background: var(--teal);
+}
+.genre-nav .more:focus-within { outline: 2px solid var(--rust) }
+.genre-nav .more span { margin-left: -3px }
+.genre-nav .more svg { width: 15px }
+.genre-nav select { position: absolute; inset: 0; width: 100%; opacity: 0 }
+.booktext h3 a::after { content: ''; position: absolute; inset: 0 }
+.booktext .book-author { width: fit-content; position: relative }
+.booktext a:hover { text-decoration: underline; text-underline-offset: 3px }
+.catalog-tools .controls { width: auto; margin-left: auto }
+.catalog-tools .switch { margin-left: 0 }
+.catalog-tools h2 { min-width: 0; flex: 1 }
+@media (max-width: 750px) {
+  .catalog-tools { gap: 8px }
+  .catalog-tools h2 { font-size: 25px }
+  .catalog-tools h2 small { margin-left: 6px; font-size: 12px; min-width: 23px; height: 23px; padding: 0 5px }
+  .catalog-tools .picker { max-width: 106px }
+  .catalog-tools .picker svg:first-child { display: none }
+  .genre-nav { margin-top: 12px; gap: 3px; padding: 3px 1px 11px; flex-wrap: wrap }
+  .genre-nav button, .genre-nav .more { font-size: 14px; padding: 6px 11px }
+  .genre-nav .more span { display: none }
+  .genre-nav .more { max-width: 100% }
+}
+@media (max-width: 410px) {
+  .genre-nav button, .genre-nav .more { padding: 7px clamp(6px, 2.1vw, 9px) }
+  .catalog-tools .picker span, .catalog-tools .picker svg:last-of-type { display: none }
+  .catalog-tools .picker svg:first-child { display: block }
+  .catalog-tools .picker:has(option:checked:not([value=""])) { background: #e4ede8 }
 }
 .shelf {
   display: grid;
@@ -420,12 +467,14 @@ nav .active:after,
   font-size: 0.8rem;
 }
 .booktext {
-  padding: 19px 18px 0 0;
+  padding: 17px 0 0;
 }
 .booktext h3 {
   font-size: clamp(18px, 1.4vw, 22px);
   line-height: 1.17;
+  padding-right: 23px;
 }
+.booktext .book-author,
 .booktext span,
 .project div span,
 .worktitle span {
@@ -438,7 +487,7 @@ nav .active:after,
 .bookmark {
   position: absolute;
   right: -7px;
-  top: calc((100% - 0px));
+  z-index: 1;
   color: #707a73;
 }
 .shelf:not(.rows) article {
@@ -453,6 +502,8 @@ nav .active:after,
 .rows {
   display: block;
 }
+.genre-nav + .rows { margin-top: 0 }
+.genre-nav + .rows article:first-child { border-top: none }
 .rows article {
   border-top: 1px solid var(--line);
   display: flex;
@@ -462,9 +513,10 @@ nav .active:after,
 .rows .open {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(14px, 3vw, 24px);
 }
 .rows .cover {
+  flex: none;
   width: 75px;
   font-size: 8px;
 }
@@ -626,7 +678,7 @@ dialog::backdrop {
     mask-image: linear-gradient(to right, transparent, black 35%);
   }
   .catalog {
-    padding-top: 30px;
+    padding-top: 24px;
   }
   .authors {
     grid-template-columns: 1fr 1fr;
@@ -666,23 +718,23 @@ dialog::backdrop {
     font-size: 14px;
   }
   .hero .wrap {
-    padding: 32px 0 146px;
+    padding: 24px 0 clamp(104px, 27vw, 155px);
   }
   .scene {
     top: auto;
     width: 100%;
-    height: 49%;
+    height: clamp(114px, 30vw, 170px);
     background-size: cover;
     background-position: 50% 45%;
     mask-image: linear-gradient(transparent, black 25%);
   }
   .hero p {
-    margin: 13px 0 18px;
+    margin: 10px 0 14px;
     max-width: 100%;
     font-size: 15px;
   }
   .hero h1 {
-    font-size: 45px;
+    font-size: clamp(34px, 10.3vw, 43px);
   }
   .search {
     width: 100%;
@@ -749,12 +801,8 @@ dialog::backdrop {
   .shelf {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .hero .wrap {
-    padding-bottom: 145px;
-  }
   .scene {
-    height: 38%;
-    background-position: center bottom;
+    background-position: center 30%;
   }
   .end .btn svg {
     display: none;
@@ -766,9 +814,6 @@ dialog::backdrop {
   }
   .end {
     gap: 10px;
-  }
-  .hero h1 {
-    font-size: 39px;
   }
   .brand {
     font-size: 22px;
@@ -783,18 +828,6 @@ dialog::backdrop {
     max-width: 295px;
   }
 }
-@media (max-width: 750px) {
-  .hero p {
-    text-wrap: balance;
-  }
-  .hero .wrap {
-    padding-bottom: max(145px, 31vw);
-  }
-  .scene {
-    height: max(145px, 31vw);
-  }
-}
-
 .reader {
   display: flex;
   flex-direction: column;
@@ -919,7 +952,7 @@ dialog::backdrop {
 }
 
 .jacket img { display:block; width:100%; height:auto; border-radius:inherit }
-a.open, .authors a, .volume a.btn, a.return { text-decoration:none; color:inherit }
+.authors a, .volume a.btn, a.return { text-decoration:none; color:inherit }
 .volume a.primary { color:white }
 .authors a { font:550 24px var(--serif) }
 .authors a:hover { background:#f8f3e6 }
