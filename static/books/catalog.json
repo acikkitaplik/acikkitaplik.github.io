@@ -461,5 +461,16 @@
     "rev": 1,
     "cover": true,
     "words": 112714
+  },
+  {
+    "title": "Şermin",
+    "author": "Tevfik Fikret",
+    "genre": "Şiir",
+    "slug": "sermin",
+    "id": "3791bbf8-b18c-52df-9a6c-30729cf5505f",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "words": 4104
   }
 ]
