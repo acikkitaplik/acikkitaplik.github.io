@@ -8,6 +8,11 @@ export type BookEntry=Bibliography & {
 export const workKey=(b:BookEntry)=>b.workId || b.author.trim()+'|'+b.title.trim()
 export const bookLink=(b:BookEntry)=>'#/kitap/'+encodeURIComponent(b.slug||b.id)
 const people:Record<string,{slug:string;dates:string;bio:string;url:string;free:number}>={
+  'Mehmet Emin Yurdakul':{
+    slug:'mehmet-emin-yurdakul',dates:'1869–1944',free:2015,
+    bio:'İstanbul’da doğdu. Hece ölçüsüyle yazdığı şiirlerde gündelik konuşmanın sesine yer verdi. Türk Sazı’nda çiftçilerin, işçilerin ve çocukların hayatlarını anlattı.',
+    url:'https://islamansiklopedisi.org.tr/yurdakul-mehmet-emin'
+  },
   'Süleyman Nazif':{
     slug:'suleyman-nazif',dates:'1869–1927',free:1998,
     bio:'Diyarbakır’da doğdu. Şiir, deneme ve gazete yazıları kaleme aldı. Bağdat ve Musul’da valilik yaptı. Fırâk-ı Irak’ta Bağdat’ın işgalini şiir ve düzyazıyla anlattı.',

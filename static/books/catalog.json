@@ -1,5 +1,20 @@
 [
   {
+    "id": "9059ee7f-d944-585c-8f65-0b12ad0b61c9",
+    "rev": 1,
+    "title": "Türk Sazı",
+    "slug": "turk-sazi",
+    "firstYear": "1914",
+    "publicationYear": "2026",
+    "genre": "Şiir",
+    "author": "Mehmet Emin Yurdakul",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=170376",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=170376 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Latin harfli metin yeniden dizildi, tarama hataları düzeltildi. Yayıncı sunuşu ve sonradan eklenen incelemeler alınmadı.",
+    "notice": "Yaralar ve Sargılar bölümlerindeki 73 şiir tek ciltte.",
+    "words": 12701,
+    "cover": true
+  },
+  {
     "id": "7dd726cb-86a1-59c9-b2bd-065c4869e2e6",
     "rev": 2,
     "title": "Fırâk-ı Irak",
