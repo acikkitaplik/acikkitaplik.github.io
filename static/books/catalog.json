@@ -1,5 +1,16 @@
 [
   {
+    "title": "Mürebbiye",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Roman",
+    "slug": "murebbiye",
+    "id": "44a1264b-6082-4d8a-8b22-7fe128174e53",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "words": 40095
+  },
+  {
     "title": "Sokollu Mehmet Paşa",
     "author": "Ahmet Refik Altınay",
     "genre": "Tarih",
