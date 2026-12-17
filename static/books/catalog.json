@@ -1,5 +1,77 @@
 [
   {
+    "title": "Cadı Çarpıyor",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Eleştiri",
+    "slug": "cadi-carpiyor",
+    "id": "f2f9d5b6-c1e8-504a-8ee2-c6bd247531d3",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "firstYear": "1913",
+    "words": 9285
+  },
+  {
+    "title": "Bir Muadele-i Sevda",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Roman",
+    "slug": "bir-muadele-i-sevda",
+    "id": "35191d9c-2c49-53c7-b474-724cbf599414",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "firstYear": "1899",
+    "words": 42938
+  },
+  {
+    "title": "Mutallaka",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Roman",
+    "slug": "mutallaka",
+    "id": "d5017c80-c1cd-5d03-add3-d17e200ceb2a",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "firstYear": "1898",
+    "words": 7401
+  },
+  {
+    "title": "Hikâye",
+    "author": "Halit Ziya Uşaklıgil",
+    "genre": "İnceleme",
+    "slug": "hikaye",
+    "id": "3a4a2ce7-eb7e-55e6-a97e-185d42d75d12",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "firstYear": "1891",
+    "words": 15567
+  },
+  {
+    "title": "Karanfil ve Yasemin",
+    "author": "Mehmet Rauf",
+    "genre": "Roman",
+    "slug": "karanfil-ve-yasemin",
+    "id": "3e5f91fb-b577-501b-a900-59305670a631",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "firstYear": "1924",
+    "words": 67673
+  },
+  {
+    "title": "Türkçede Kelime Teşkiline Yarıyan Lâhikalar",
+    "author": "Dil Heyeti",
+    "genre": "Dil Bilgisi",
+    "slug": "turkcede-kelime-teskiline-yariyan-lahikalar",
+    "id": "a6dc2ac3-2e7c-5efd-ae32-c49f22780b63",
+    "firstYear": "1929",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "words": 3837
+  },
+  {
     "title": "Semaver",
     "author": "Sait Faik Abasıyanık",
     "genre": "Öykü",
