@@ -1,5 +1,30 @@
 [
   {
+    "id": "bfd6e5c5-f842-52d7-91bf-da2d5d8f2d21",
+    "rev": 1,
+    "title": "Münâcât",
+    "slug": "munacat",
+    "firstYear": "1862",
+    "publicationYear": "2026",
+    "genre": "Şiir",
+    "author": "İbrahim Şinasi",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=152769",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=152769 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Şiir yeniden dizildi, yazım ve noktalama düzenlendi. Sayfa başlıkları ve açıklama notları alınmadı.",
+    "notice": "Tek şiir. Referans baskı: İbrahim Şinasi, Şinasi – İki Cihan Arasında 1 (İsa Kocakaplan), Kapı Yayınları, 2007 (ISBN 9789758950997).",
+    "editions": [
+      {
+        "title": "Şinasi – İki Cihan Arasında 1 (İsa Kocakaplan)",
+        "publisher": "Kapı Yayınları",
+        "year": "2007",
+        "isbn": "9789758950997",
+        "url": "https://www.kapiyayinlari.com/Kitap/sinasi/278440",
+        "role": "reference"
+      }
+    ],
+    "words": 238,
+    "cover": true
+  },
+  {
     "id": "b039f63a-eb4f-5629-a6d1-83f833253f1d",
     "rev": 1,
     "title": "Turan",
