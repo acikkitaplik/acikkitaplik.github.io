@@ -339,7 +339,6 @@
     "publicationYear": "2026",
     "rev": 1,
     "cover": true,
-    "pdf": true,
     "words": 12345
   },
   {
@@ -351,7 +350,6 @@
     "publicationYear": "2026",
     "rev": 1,
     "cover": true,
-    "pdf": true,
     "words": 6319
   },
   {
@@ -363,7 +361,6 @@
     "publicationYear": "2026",
     "rev": 1,
     "cover": true,
-    "pdf": true,
     "words": 36488
   },
   {
@@ -375,7 +372,6 @@
     "publicationYear": "2026",
     "rev": 1,
     "cover": true,
-    "pdf": true,
     "words": 41700
   },
   {
@@ -387,7 +383,6 @@
     "publicationYear": "2026",
     "rev": 1,
     "cover": true,
-    "pdf": true,
     "words": 28191
   },
   {
@@ -399,7 +394,6 @@
     "publicationYear": "2026",
     "rev": 1,
     "cover": true,
-    "pdf": true,
     "words": 68087
   },
   {
@@ -411,7 +405,6 @@
     "publicationYear": "2026",
     "rev": 1,
     "cover": true,
-    "pdf": true,
     "words": 37667
   },
   {
@@ -423,7 +416,6 @@
     "publicationYear": "2026",
     "rev": 1,
     "cover": true,
-    "pdf": true,
     "words": 63990
   },
   {
@@ -435,7 +427,6 @@
     "publicationYear": "2026",
     "rev": 1,
     "cover": true,
-    "pdf": true,
     "words": 37953
   },
   {
@@ -447,7 +438,6 @@
     "publicationYear": "2026",
     "rev": 1,
     "cover": true,
-    "pdf": true,
     "words": 76107
   },
   {
@@ -459,7 +449,6 @@
     "publicationYear": "2026",
     "rev": 1,
     "cover": true,
-    "pdf": true,
     "words": 58776
   }
 ]

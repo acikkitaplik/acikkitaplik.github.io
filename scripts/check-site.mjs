@@ -19,14 +19,12 @@ for (const book of catalog) {
   assert.ok(!ids.has(id), 'Duplicate book ' + id)
   ids.add(id)
   assert.ok(Number.isSafeInteger(rev) && rev >= 0)
-  for (const ext of book.pdf ? ['html', 'epub', 'pdf'] : ['html', 'epub']) {
+  for (const ext of ['html', 'epub']) {
     const file = id + '-' + rev + '.' + ext
     expected.push(file)
     const info = statSync(books + file)
     assert.ok(info.isFile() && info.size > 0, file)
-    if (ext === 'pdf') {
-      assert.equal(readFileSync(books + file).subarray(0, 5).toString(), '%PDF-', file)
-    } else if (ext === 'html') {
+    if (ext === 'html') {
       assert.doesNotMatch(readFileSync(books + file, 'utf8'), referenceLabel, file)
     } else {
       const entries = unzipSync(readFileSync(books + file), {
