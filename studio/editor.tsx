@@ -1,6 +1,7 @@
 import {Editions} from './bibliography'
 import {metadataIssue,type Bibliography} from '../src/bibliography'
 import {standard} from './edition'
+import {flushSync} from 'react-dom'
 import { useEffect, useState, useRef, type FormEvent } from 'react'
 import {
   ArrowLeft,
@@ -77,7 +78,7 @@ function Header() {
   return (
     <header className="site">
       <div className="wrap bar">
-        <Brand />
+        <Brand href="../" />
         <span className="tag">Yerel yayın aracı</span>
       </div>
     </header>
@@ -475,10 +476,12 @@ function Work({ project: p }: { project: Project }) {
       ),
     })
   }
-  async function save() {
+  async function save(leaving = false) {
     if (!dirty) return
     rev.current=await saveProject(path,rev.current,book)
-    record(book)
+    // Remove the stale leave guard before the hash changes after a successful save.
+    if (leaving) flushSync(() => record(book))
+    else record(book)
   }
   async function action(fn: () => Promise<void>) {
     if (busy) return
@@ -541,7 +544,7 @@ function Work({ project: p }: { project: Project }) {
           disabled={busy}
           onClick={() =>
             action(async () => {
-              await save()
+              await save(true)
               location.hash = '#/editor'
             })
           }

@@ -35,9 +35,9 @@ export function Modal({
   )
 }
 
-export function Brand() {
+export function Brand({ href = '#/' }: { href?: string }) {
   return (
-    <a className="brand" href="#/">
+    <a className="brand" href={href}>
       <img src="./mark.svg" alt="" />
       Açık Kitaplık
     </a>
