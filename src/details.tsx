@@ -1,5 +1,6 @@
 import {ArrowLeft,BookOpen,Bookmark,Check,Download} from 'lucide-react'
 import type {Bibliography} from './bibliography'
+import {ReportError} from './report-error'
 
 export type BookEntry=Bibliography & {
   id:string; rev:number; title:string; author:string; genre:string; source:string;
@@ -64,7 +65,10 @@ export function BookPage({book,files,saved,toggle}:{book:BookEntry;files:BookEnt
         <div className="eyebrow">{book.genre} · Türkçe</div>
         <h1>{book.title}</h1>
         <a className="writer" href={authorLink(book.author)}>{book.author} ↗</a>
-        <button className="btn" onClick={toggle}>{saved?<><Check/> Listemde</>:<><Bookmark/> Listeme ekle</>}</button>
+        <div className="actions book-actions">
+          <button className="btn" onClick={toggle}>{saved?<><Check/> Listemde</>:<><Bookmark/> Listeme ekle</>}</button>
+          <ReportError title={book.title} />
+        </div>
         <section>
           <h2>Dijital baskılar</h2>
           {files.map(f=><div className="digital" key={f.id}>

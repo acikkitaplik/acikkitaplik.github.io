@@ -836,6 +836,19 @@ dialog::backdrop {
   flex: 1;
   border: none;
 }
+.book-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 850px) {
+  .readbar .btn.report-error {
+    padding: 0;
+    width: 34px;
+    min-height: 34px;
+  }
+  .readbar .report-error span {
+    display: none;
+  }
+}
 @media (max-width: 1030px) {
   .site .bar {
     gap: 16px;
