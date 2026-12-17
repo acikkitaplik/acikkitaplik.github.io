@@ -1,0 +1,67 @@
+import {ArrowLeft,BookOpen,Bookmark,Check,Download} from 'lucide-react'
+import type {Bibliography} from './bibliography'
+
+export type BookEntry=Bibliography & {
+  id:string; rev:number; title:string; author:string; genre:string; source:string;
+  slug?:string; cover?:boolean; notice?:string; sourceUrl?:string; words?:number; workId?:string
+}
+export const workKey=(b:BookEntry)=>b.workId || b.author.trim()+'|'+b.title.trim()
+export const bookLink=(b:BookEntry)=>'#/kitap/'+encodeURIComponent(b.slug||b.id)
+const people:Record<string,{slug:string;dates:string;bio:string;url:string;free:number}>={
+  'Ömer Seyfettin':{
+    slug:'omer-seyfettin',dates:'1884–1920',free:1991,
+    bio:'Gönen’de doğdu. Askerlik yıllarında Balkanlar’da yaşadıkları, öykülerinin önemli kaynaklarından biri oldu. Genç Kalemler dergisinde savunduğu sade Türkçeyi çocukluk anılarını ve tarihî olayları anlatırken de kullandı.',
+    url:'https://teis.yesevi.edu.tr/madde-detay/omer-seyfettin'
+  },
+  'Sabahattin Ali':{
+    slug:'sabahattin-ali',dates:'1907–1948',free:2019,
+    bio:'Eğridere’de doğdu. Öğretmenlik ve çevirmenlik yaptı. Kuyucaklı Yusuf’ta bir kasabanın toplumsal ilişkilerini, Kürk Mantolu Madonna’da bir defterin sayfaları arasından Raif Efendi’nin iç dünyasını anlattı. Romanlarının yanı sıra öykü, şiir ve tiyatro eserleri yazdı.',
+    url:'https://teis.yesevi.edu.tr/madde-detay/sabahattin-ali/esref'
+  }
+}
+export const authorKey=(name:string)=>people[name]?.slug||encodeURIComponent(name)
+export const authorLink=(name:string)=>'#/yazar/'+authorKey(name)
+export function AuthorBio({name}:{name:string}){
+  const p=people[name]
+  return <section className="author-intro">
+    <a className="return" href="#/yazarlar"><ArrowLeft size={17}/> Yazarlar</a>
+    <h1>{name}</h1>
+    {p&&<><div className="eyebrow">{p.dates}</div><p>{p.bio}</p>
+      <a className="ref" href={p.url}>Türk Edebiyatı İsimler Sözlüğü’nde oku ↗</a></>}
+  </section>
+}
+export function Cover({book:b}:{book:BookEntry}){
+  return b.cover?<div className="cover jacket"><img loading="lazy" alt="" src={'./covers/'+b.id+'.jpg'}/></div>:
+    <div className="cover custom"><BookOpen/><b>{b.title}</b><span>{b.author}</span></div>
+}
+export function BookPage({book,files,saved,toggle}:{book:BookEntry;files:BookEntry[];saved:boolean;toggle:()=>void}){
+  const author=people[book.author]
+  return <article className="work-page">
+    <a className="return" href="#/"><ArrowLeft size={17}/> Kütüphane</a>
+    <div className="volume">
+      <div><Cover book={book}/></div>
+      <div>
+        <div className="eyebrow">{book.genre} · Türkçe</div>
+        <h1>{book.title}</h1>
+        <a className="writer" href={authorLink(book.author)}>{book.author} ↗</a>
+        <button className="btn" onClick={toggle}>{saved?<><Check/> Listemde</>:<><Bookmark/> Listeme ekle</>}</button>
+        <section>
+          <h2>Dijital baskılar</h2>
+          {files.map(f=><div className="digital" key={f.id}>
+            <div><strong>Açık Kitaplık {f.publicationYear}</strong>
+              <small>EPUB 3 · Sürüm {f.rev}{f.words?' · '+f.words.toLocaleString('tr')+' kelime':''}</small></div>
+            <div className="actions">
+              <a className="btn primary" href={'#/oku/'+f.id}><BookOpen/>Oku</a>
+              <a className="btn" download={f.title+'.epub'} href={'./books/'+f.id+'-'+f.rev+'.epub'}><Download/>EPUB indir</a>
+            </div>
+          </div>)}
+          {book.notice&&<p className="muted">{book.notice}</p>}
+        </section>
+        <section><h2>Yazar hakkında</h2>
+          {author&&<p>{author.bio}</p>}
+          <a className="ref" href={authorLink(book.author)}>{book.author} · Tüm eserleri →</a>
+        </section>
+      </div>
+    </div>
+  </article>
+}

@@ -1,0 +1,13 @@
+[project]
+name = "open-library-studio"
+version = "0.1.0"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+  "fastapi", "uvicorn", "python-multipart", "pypdfium2", "pillow", "tesserocr", "defusedxml"
+]
+
+[project.optional-dependencies]
+s3 = ["boto3"]
+
+[dependency-groups]
+dev = ["httpx2", "pytest", "reportlab"]

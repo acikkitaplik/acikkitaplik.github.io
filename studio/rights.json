@@ -1,0 +1,20 @@
+{
+  "states": {
+    "pending": "İncelenmedi",
+    "uncertain": "Belirsiz · yayın beklesin",
+    "absent": "Baskıda yok",
+    "excluded": "Çıkarıldı",
+    "public_domain": "Koruma süresi dolmuş",
+    "license": "Kullanım izni veya lisans var",
+    "created": "Kendi çalışmamız",
+    "author": "Özgün eserin parçası"
+  },
+  "sections": {
+    "text": {"label":"Özgün metin","hint":"Yazar, ölüm yılı, esas alınan baskı ve hak dayanağını kontrol edin.","allow":["public_domain","license","created"]},
+    "cover": {"label":"Kapak","hint":"Kaynak görseller aktarılmaz. Kapak yazılarını ve logodan çıkan metni de inceleyin.","allow":["absent","excluded","created"]},
+    "translation": {"label":"Çeviri","hint":"Çeviri kullanılıyorsa çevirmeni ve bu çevirinin kullanım hakkını doğrulayın.","allow":["absent","excluded","public_domain","license","created"]},
+    "adaptation": {"label":"Sadeleştirme","hint":"Metni özgün baskıyla karşılaştırın. Güncelleme ve uyarlamaları ayrıca inceleyin.","allow":["absent","excluded","public_domain","license","created"]},
+    "preface": {"label":"Önsöz","hint":"Yazarın önsözü ile sonradan eklenen sunuşu ayırın.","allow":["absent","excluded","author","public_domain","license","created"]},
+    "note": {"label":"Dipnotlar","hint":"Metin ekranında her dipnotu ayrı doğrulayın. Yalnızca kanıtıyla doğrulanan yazar dipnotları yayımlanır. Bu karar tek başına dipnotları eklemez.","allow":["absent","excluded","author"]}
+  }
+}
