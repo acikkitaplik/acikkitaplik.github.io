@@ -8,6 +8,7 @@ import {
   Check,
   ChevronDown,
   Download,
+  FilePenLine,
   LayoutGrid,
   List,
   Search,
@@ -21,6 +22,8 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/source-serif-4'
 import '@fontsource-variable/source-serif-4/wght-italic.css'
 import './styles.css'
+
+const repository = 'https://github.com/acikkitaplik/acikkitaplik.github.io'
 
 const norm = (s: string) =>
   s
@@ -101,6 +104,10 @@ function Library({route,id}:{route:string;id?:string}) {
             </a>
           </nav>
           <div className="end">
+            <a className="btn" href="./editor/">
+              <FilePenLine aria-hidden="true" />
+              Editör
+            </a>
             <a className={'btn primary saved ' + (fav ? 'active' : '')} href="#/liste" aria-label="Okuma listem">
               <Bookmark />
               <span>Okuma listem</span>
@@ -169,7 +176,7 @@ function Library({route,id}:{route:string;id?:string}) {
             </p>
             <h3>Açık kaynak</h3>
             <p>
-              <a href="https://github.com/acikkitaplik/acikkitaplik.github.io">Kaynak kodu GitHub’da inceleyebilirsin.</a>
+              <a href={repository}>Kaynak kodu GitHub’da inceleyebilirsin.</a>
               {" "}Yazılım GPLv3 lisanslıdır. Kitaplar kendi hak koşullarına tabidir.
             </p>
             <h3>Yayına hazırlık</h3>
@@ -269,7 +276,9 @@ function Library({route,id}:{route:string;id?:string}) {
         )}
       </main>
       <footer className="wrap">
-        Açık Kitaplık <span>·</span> <a href="#/hakkinda">Açık Kitaplık hakkında</a> · <a href="./editor/">Yayın atölyesi</a>
+        Açık Kitaplık <span>·</span> <a href="#/hakkinda">Hakkında</a>
+        <span>·</span> <a href="./editor/">Yayın atölyesi</a>
+        <span>·</span> <a href={repository}>GitHub</a>
       </footer>
     </>
   )

@@ -179,7 +179,7 @@ nav .active:after,
   right: 0;
 }
 .end {
-  gap: 28px;
+  gap: 12px;
 }
 .saved {
   gap: 8px;
@@ -583,8 +583,7 @@ dialog::backdrop {
   .bar {
     gap: 28px;
   }
-  nav,
-  .end {
+  nav {
     gap: 18px;
   }
   .brand {
@@ -650,9 +649,6 @@ dialog::backdrop {
   }
   .site .bar:not(:has(nav)) {
     padding-top: 0;
-  }
-  .end {
-    gap: 15px;
   }
   .end .btn {
     font-size: 13px;
@@ -886,7 +882,11 @@ dialog::backdrop {
 }
 
 .end .saved:hover,.end .saved.active { color:white;background:#0b3733 }
-@media(max-width:420px){.site .end .saved span{display:none}.site .end .saved svg{display:block}.site .end .saved{width:38px}}
+@media(max-width:480px), (min-width:751px) and (max-width:890px) {
+  .site .end .saved span { display:none }
+  .site .end .saved svg { display:block }
+  .site .end .saved { width:38px; padding:0 }
+}
 
 .jacket img { display:block; width:100%; height:auto; border-radius:inherit }
 a.open, .authors a, .volume a.btn, a.return { text-decoration:none; color:inherit }
