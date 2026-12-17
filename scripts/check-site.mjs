@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { strFromU8, unzipSync } from 'fflate'
 
 const root = process.argv[2] || 'dist'
 const index = readFileSync(root + '/index.html', 'utf8')
@@ -9,7 +10,11 @@ const catalog = JSON.parse(readFileSync(books + 'catalog.json', 'utf8'))
 assert.ok(Array.isArray(catalog))
 const expected = ['catalog.json']
 const ids = new Set()
-for (const {id, rev} of catalog) {
+const referenceLabel = /referans\s+bask[ıi]\s*:/iu
+for (const book of catalog) {
+  const {id, rev} = book
+  assert.ok(!book.editions?.length, 'Keep edition records in the editor: ' + id)
+  assert.doesNotMatch(JSON.stringify(book), referenceLabel, id)
   assert.match(id, /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/)
   assert.ok(!ids.has(id), 'Duplicate book ' + id)
   ids.add(id)
@@ -19,6 +24,16 @@ for (const {id, rev} of catalog) {
     expected.push(file)
     const info = statSync(books + file)
     assert.ok(info.isFile() && info.size > 0, file)
+    if (ext === 'html') {
+      assert.doesNotMatch(readFileSync(books + file, 'utf8'), referenceLabel, file)
+    } else {
+      const entries = unzipSync(readFileSync(books + file), {
+        filter: ({name}) => /\.(?:xhtml|html|opf)$/i.test(name)
+      })
+      for (const [name, bytes] of Object.entries(entries)) {
+        assert.doesNotMatch(strFromU8(bytes), referenceLabel, file + '/' + name)
+      }
+    }
   }
 }
 assert.deepEqual(readdirSync(books).sort(), expected.sort(), 'Catalog and book files differ')

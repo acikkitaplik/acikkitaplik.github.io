@@ -1,7 +1,7 @@
 [
   {
     "id": "7dd726cb-86a1-59c9-b2bd-065c4869e2e6",
-    "rev": 1,
+    "rev": 2,
     "title": "Fırâk-ı Irak",
     "slug": "firak-i-irak",
     "firstYear": "1918",
@@ -10,17 +10,7 @@
     "author": "Süleyman Nazif",
     "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=152339",
     "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=152339 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Latin harfli aktarım yeniden dizildi, bölüm ve dipnot bağlantıları eklendi. Arapça alıntı görselden yazıya aktarıldı.",
-    "notice": "1918 tarihli kitabın 13 bölümü ve iki kaynak notu. Referans baskı: Ötüken Neşriyat, 2022 (ISBN 9786254082337).",
-    "editions": [
-      {
-        "title": "Firâk-ı Irâk",
-        "publisher": "Ötüken Neşriyat",
-        "year": "2022",
-        "isbn": "9786254082337",
-        "url": "https://otuken.com.tr/kitap/firak-i-irak-705984",
-        "role": "reference"
-      }
-    ],
+    "notice": "1918 tarihli kitabın 13 bölümü ve iki kaynak notu.",
     "words": 5360,
     "cover": true
   },
