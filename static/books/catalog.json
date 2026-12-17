@@ -1,5 +1,19 @@
 [
   {
+    "id": "a3da089a-eb03-54e7-8fba-87d5d0ee1813",
+    "rev": 1,
+    "title": "Dede Korkut Kitabı",
+    "slug": "dede-korkut-kitabi",
+    "genre": "Destan",
+    "author": "Anonim",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=152635",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=152635 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Latin harfli aktarım yeniden dizildi. Ortak sayfadaki tekrar ve biçimlendirme kalıntıları ayıklandı. Başlıklar numaralandırıldı.",
+    "notice": "Dresden nüshasının Latin harfli aktarımı. Giriş, on iki boy ve yazmanın sonundaki ek metin. Tarihî dil korunmuştur.",
+    "publicationYear": "2026",
+    "words": 32208,
+    "cover": true
+  },
+  {
     "id": "9059ee7f-d944-585c-8f65-0b12ad0b61c9",
     "rev": 1,
     "title": "Türk Sazı",
