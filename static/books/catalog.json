@@ -1,5 +1,19 @@
 [
   {
+    "id": "bc23d81a-9bb2-5402-bfb2-1a9236939b49",
+    "rev": 1,
+    "title": "Tâmât",
+    "slug": "tamat",
+    "genre": "Şiir",
+    "author": "Cenap Şahabettin",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=153099",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=153099 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Metin yeniden dizildi, başlıklar fihristle eşleştirildi. Özgün baskıdaki dört not numaralandırıldı ve bağlantıları kuruldu.",
+    "notice": "1303 tarihli baskının önsözü ve 18 şiiri. Latin harfli aktarımda dönemin dili korunmuştur.",
+    "publicationYear": "2026",
+    "words": 4450,
+    "cover": true
+  },
+  {
     "id": "a3da089a-eb03-54e7-8fba-87d5d0ee1813",
     "rev": 1,
     "title": "Dede Korkut Kitabı",
