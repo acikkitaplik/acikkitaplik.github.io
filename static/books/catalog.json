@@ -1,5 +1,30 @@
 [
   {
+    "id": "76167b03-d64c-5333-8789-91202341dbd2",
+    "rev": 1,
+    "title": "Hürriyet Kasidesi",
+    "slug": "hurriyet-kasidesi",
+    "firstYear": "1876",
+    "publicationYear": "2026",
+    "genre": "Şiir",
+    "author": "Namık Kemal",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=175981",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=175981 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Şiir yeniden dizildi. Sayfa başlıkları ve açıklama notları alınmadı.",
+    "notice": "Tek şiir. Referans baskı: Namık Kemal, Namık Kemal’den Seçme Şiirler, Beyan Yayınları, 2018 (ISBN 9789754737622).",
+    "editions": [
+      {
+        "title": "Namık Kemal’den Seçme Şiirler",
+        "publisher": "Beyan Yayınları",
+        "year": "2018",
+        "isbn": "9789754737622",
+        "url": "https://www.nobelkitap.com/kitap/namik-kemalden-secme-siirler-osmanlica-turkce",
+        "role": "reference"
+      }
+    ],
+    "words": 410,
+    "cover": true
+  },
+  {
     "id": "b54ec855-02af-501e-ae34-f39b9ab1ae7c",
     "rev": 1,
     "title": "Çakmak",
