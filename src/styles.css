@@ -814,6 +814,23 @@ dialog::backdrop {
   max-width: 30vw;
   background: none;
 }
+.reader[data-theme="dark"] .readbar {
+  color-scheme: dark;
+  color: #f4ecda;
+  background: #1f2927;
+  border-color: #45534f;
+}
+.reader[data-theme="dark"] .readbar .btn,
+.reader[data-theme="dark"] .readbar option {
+  background: #293733;
+  border-color: #53635e;
+}
+.reader[data-theme="dark"] .readbar :is(.btn, .icon):hover:not(:disabled) {
+  background: #394b45;
+}
+.reader[data-theme="dark"] .readbar :focus-visible {
+  outline-color: #f6aa80;
+}
 .reader iframe {
   width: 100%;
   flex: 1;

@@ -63,7 +63,7 @@ export function Reader({ id }: { id: string }) {
     })
   }
   return (
-    <div className="reader">
+    <div className="reader" data-theme={dark ? 'dark' : 'light'}>
       <div className="readbar">
         <a href={'#/kitap/'+id} className="btn" title="Kitap sayfası">
           <ArrowLeft />
@@ -100,7 +100,7 @@ export function Reader({ id }: { id: string }) {
           >
             A+
           </button>
-          <button className="icon" title="Tema değiştir" onClick={() => toggle(!dark)}>
+          <button className="icon" title="Tema değiştir" aria-pressed={dark} onClick={() => toggle(!dark)}>
             {dark ? <Sun /> : <Moon />}
           </button>
           {file&&<a className="icon" title="EPUB indir" href={file} download><Download /></a>}
