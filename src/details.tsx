@@ -8,6 +8,11 @@ export type BookEntry=Bibliography & {
 export const workKey=(b:BookEntry)=>b.workId || b.author.trim()+'|'+b.title.trim()
 export const bookLink=(b:BookEntry)=>'#/kitap/'+encodeURIComponent(b.slug||b.id)
 const people:Record<string,{slug:string;dates:string;bio:string;url:string;free:number}>={
+  'Süleyman Nazif':{
+    slug:'suleyman-nazif',dates:'1869–1927',free:1998,
+    bio:'Diyarbakır’da doğdu. Şiir, deneme ve gazete yazıları kaleme aldı. Bağdat ve Musul’da valilik yaptı. Fırâk-ı Irak’ta Bağdat’ın işgalini şiir ve düzyazıyla anlattı.',
+    url:'https://islamansiklopedisi.org.tr/suleyman-nazif'
+  },
   'Ömer Seyfettin':{
     slug:'omer-seyfettin',dates:'1884–1920',free:1991,
     bio:'Gönen’de doğdu. Askerlik yıllarında Balkanlar’da yaşadıkları, öykülerinin önemli kaynaklarından biri oldu. Genç Kalemler dergisinde savunduğu sade Türkçeyi çocukluk anılarını ve tarihî olayları anlatırken de kullandı.',
@@ -27,7 +32,7 @@ export function AuthorBio({name}:{name:string}){
     <a className="return" href="#/yazarlar"><ArrowLeft size={17}/> Yazarlar</a>
     <h1>{name}</h1>
     {p&&<><div className="eyebrow">{p.dates}</div><p>{p.bio}</p>
-      <a className="ref" href={p.url}>Türk Edebiyatı İsimler Sözlüğü’nde oku ↗</a></>}
+      <a className="ref" href={p.url}>Yazarın biyografisini oku ↗</a></>}
   </section>
 }
 export function Cover({book:b}:{book:BookEntry}){
