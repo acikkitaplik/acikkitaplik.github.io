@@ -1,5 +1,30 @@
 [
   {
+    "id": "b039f63a-eb4f-5629-a6d1-83f833253f1d",
+    "rev": 1,
+    "title": "Turan",
+    "slug": "turan",
+    "firstYear": "1911",
+    "publicationYear": "2026",
+    "genre": "Şiir",
+    "author": "Ziya Gökalp",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=153094",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=153094 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Şiir yeniden dizildi. Sayfa başlıkları ve açıklama notları alınmadı.",
+    "notice": "Tek şiir. Referans baskı: Ziya Gökalp, Kızıl Elma, Ötüken Neşriyat, 2025 (ISBN 9786051552286).",
+    "editions": [
+      {
+        "title": "Kızıl Elma",
+        "publisher": "Ötüken Neşriyat",
+        "year": "2025",
+        "isbn": "9786051552286",
+        "url": "https://www.otuken.com.tr/ziya-gokalp-kizil-elma",
+        "role": "reference"
+      }
+    ],
+    "words": 90,
+    "cover": true
+  },
+  {
     "id": "76167b03-d64c-5333-8789-91202341dbd2",
     "rev": 1,
     "title": "Hürriyet Kasidesi",
