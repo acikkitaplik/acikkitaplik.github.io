@@ -1,7 +1,7 @@
 import type { RefObject } from 'react'
 import { Flag } from 'lucide-react'
 
-const recipient = 'acikkitap@carduelis.dev'
+const recipient = 'acikkitaplik@carduelis.dev'
 
 export function firstVisibleBlock(doc: Document) {
   const height = doc.documentElement.clientHeight
