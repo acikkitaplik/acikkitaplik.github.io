@@ -1,5 +1,46 @@
 [
   {
+    "title": "Sokollu Mehmet Paşa",
+    "author": "Ahmet Refik Altınay",
+    "genre": "Tarih",
+    "slug": "sokollu-mehmet-pasa",
+    "id": "21186b65-b7e0-5ec6-a57d-1113bb41692d",
+    "source": "Özgün Türkçe metin · Ahmet Refik Altınay",
+    "sourceUrl": "https://www.okuryazarkitap.com/e-kitap/sokollu-mehmet-pasa.pdf",
+    "publicationYear": "2026",
+    "notice": "Bu dijital baskıda yalnızca metin yer alır.",
+    "rev": 1,
+    "cover": true,
+    "words": 4488
+  },
+  {
+    "title": "Kanije Gazileri",
+    "author": "Ahmet Refik Altınay",
+    "genre": "Tarih",
+    "slug": "kanije-gazileri",
+    "id": "f7e3a866-ca10-568c-a2ff-dec0260728c4",
+    "source": "Özgün Türkçe metin · Ahmet Refik Altınay",
+    "sourceUrl": "https://www.okuryazarkitap.com/e-kitap/kanije-gazileri.pdf",
+    "publicationYear": "2026",
+    "notice": "Bu dijital baskıda yalnızca metin yer alır.",
+    "rev": 1,
+    "cover": true,
+    "words": 9877
+  },
+  {
+    "title": "Devlet ve Fert",
+    "author": "Ahmet Ağaoğlu",
+    "genre": "Düşünce",
+    "slug": "devlet-ve-fert",
+    "id": "4e664367-bf53-5f73-81aa-6a73b3c70ca4",
+    "source": "Özgün Türkçe metin · Ahmet Ağaoğlu",
+    "sourceUrl": "https://www.okuryazarkitap.com/e-kitap/ahmet-agaoglu-devlet-ve-fert.pdf",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "words": 21081
+  },
+  {
     "title": "Bir Seyahatin Notları",
     "author": "Ahmet Haşim",
     "genre": "Gezi",

@@ -9,6 +9,16 @@ export type BookEntry=Bibliography & {
 export const workKey=(b:BookEntry)=>b.workId || b.author.trim()+'|'+b.title.trim()
 export const bookLink=(b:BookEntry)=>'#/kitap/'+encodeURIComponent(b.slug||b.id)
 const people:Record<string,{slug:string;dates:string;bio:string;url:string;free:number}>={
+  'Ahmet Refik Altınay':{
+    slug:'ahmet-refik-altinay',dates:'ö. 1937',free:2008,
+    bio:'İstanbul’da doğdu. Tarih öğretmenliği yaptı ve Osmanlı arşivlerinde çalıştı. Sokollu Mehmet Paşa ve Kanije Gazileri’nde Osmanlı tarihinden olayları genç okurlar için hikâye etti.',
+    url:'https://islamansiklopedisi.org.tr/ahmed-refik-altinay'
+  },
+  'Ahmet Ağaoğlu':{
+    slug:'ahmet-agaoglu',dates:'1869–1939',free:2010,
+    bio:'Şuşa’da doğdu. Gazetecilik ve milletvekilliği yaptı. Devlet ve Fert’te bireysel özgürlükler ve devletin yetkileri üzerine Kadro dergisi yazarlarıyla yürüttüğü tartışmaları bir araya getirdi.',
+    url:'https://islamansiklopedisi.org.tr/agaoglu-ahmet'
+  },
   'Ahmet Haşim':{
     slug:'ahmet-hasim',dates:'1887–1933',free:2004,
     bio:'Bağdat’ta doğdu. Şiirlerinde renk ve ses üzerinde durdu. Bize Göre’de İstanbul’un gündelik hayatını, Frankfurt Seyahatnamesi’nde tedavi için gittiği Almanya’da gördüklerini anlattı.',
