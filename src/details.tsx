@@ -4,7 +4,7 @@ import {ReportError} from './report-error'
 
 export type BookEntry=Bibliography & {
   id:string; rev:number; title:string; author:string; genre:string;
-  slug?:string; cover?:boolean; words?:number; workId?:string
+  slug?:string; cover?:boolean; words?:number; workId?:string; pdf?:boolean
 }
 export const workKey=(b:BookEntry)=>b.workId || b.author.trim()+'|'+b.title.trim()
 export const bookLink=(b:BookEntry)=>'#/kitap/'+encodeURIComponent(b.slug||b.id)
@@ -83,10 +83,11 @@ export function BookPage({book,files,saved,toggle}:{book:BookEntry;files:BookEnt
           <h2>Dijital baskılar</h2>
           {files.map(f=><div className="digital" key={f.id}>
             <div><strong>Dijital baskı {f.publicationYear}</strong>
-              <small>EPUB 3 · Sürüm {f.rev}{f.words?' · '+f.words.toLocaleString('tr')+' kelime':''}</small></div>
+              <small>EPUB 3{f.pdf?' · PDF':''} · Sürüm {f.rev}{f.words?' · '+f.words.toLocaleString('tr')+' kelime':''}</small></div>
             <div className="actions">
               <a className="btn primary" href={'#/oku/'+f.id}><BookOpen/>Oku</a>
               <a className="btn" download={f.title+'.epub'} href={'./books/'+f.id+'-'+f.rev+'.epub'}><Download/>EPUB indir</a>
+              {f.pdf&&<a className="btn" download={f.title+'.pdf'} href={'./books/'+f.id+'-'+f.rev+'.pdf'}><Download/>PDF indir</a>}
             </div>
           </div>)}
         </section>

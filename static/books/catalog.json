@@ -329,5 +329,89 @@
     "words": 28835,
     "cover": true,
     "slug": "yeni-dunya"
+  },
+  {
+    "title": "Vatan Yahut Silistre",
+    "author": "Namık Kemal",
+    "genre": "Tiyatro",
+    "slug": "vatan-yahut-silistre",
+    "id": "8b6453a8-dbed-5ae5-a551-9d1f7d36d40f",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "pdf": true,
+    "words": 12345
+  },
+  {
+    "title": "Zavallı Çocuk",
+    "author": "Namık Kemal",
+    "genre": "Tiyatro",
+    "slug": "zavalli-cocuk",
+    "id": "e939bd0f-b062-52ce-b874-8e01743e9c6e",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "pdf": true,
+    "words": 6319
+  },
+  {
+    "title": "Dürdane Hanım",
+    "author": "Ahmed Midhat Efendi",
+    "genre": "Roman",
+    "slug": "durdane-hanim",
+    "id": "5fc93672-ea50-5571-b0f0-72081b061e0b",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "pdf": true,
+    "words": 36488
+  },
+  {
+    "title": "Cadı",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Roman",
+    "slug": "cadi",
+    "id": "ad5080a6-b74b-5b46-be0d-381275c63ca3",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "pdf": true,
+    "words": 41700
+  },
+  {
+    "title": "Hakka Sığındık",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Roman",
+    "slug": "hakka-sigindik",
+    "id": "577c481c-7c28-5705-aa19-a0373a1d31ac",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "pdf": true,
+    "words": 28191
+  },
+  {
+    "title": "Kokotlar Mektebi",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Roman",
+    "slug": "kokotlar-mektebi",
+    "id": "679fd2c7-8054-5320-8475-91ad9280aeb1",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "pdf": true,
+    "words": 68087
+  },
+  {
+    "title": "Mezarından Kalkan Şehit",
+    "author": "Hüseyin Rahmi Gürpınar",
+    "genre": "Roman",
+    "slug": "mezarindan-kalkan-sehit",
+    "id": "f24159a7-6361-518b-b43a-957f1025bc5f",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "pdf": true,
+    "words": 37667
   }
 ]
