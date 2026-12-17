@@ -494,5 +494,17 @@
     "rev": 1,
     "cover": true,
     "words": 21093
+  },
+  {
+    "title": "Efruz Bey",
+    "author": "Ömer Seyfettin",
+    "genre": "Roman",
+    "slug": "efruz-bey",
+    "id": "eaac94c7-bb10-587c-a492-792188ed5738",
+    "firstYear": "1919",
+    "publicationYear": "2026",
+    "rev": 1,
+    "cover": true,
+    "words": 30261
   }
 ]
