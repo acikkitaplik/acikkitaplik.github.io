@@ -1,5 +1,30 @@
 [
   {
+    "id": "153f78cb-7de5-52e5-91f4-43683567b739",
+    "rev": 1,
+    "title": "Küfe",
+    "slug": "kufe",
+    "firstYear": "1908",
+    "publicationYear": "2026",
+    "genre": "Şiir",
+    "author": "Mehmet Âkif Ersoy",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=141608",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=141608 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Şiir yeniden dizildi, yazım ve noktalama düzenlendi. Sayfa başlıkları ve açıklama notları alınmadı.",
+    "notice": "Tek şiir. Referans baskı: Mehmet Âkif Ersoy, Safahat, Ötüken Neşriyat, 2026 (ISBN 9786254080821).",
+    "editions": [
+      {
+        "title": "Safahat",
+        "publisher": "Ötüken Neşriyat",
+        "year": "2026",
+        "isbn": "9786254080821",
+        "url": "https://otuken.com.tr/kitap/safahat-705747",
+        "role": "reference"
+      }
+    ],
+    "words": 609,
+    "cover": true
+  },
+  {
     "id": "bfd6e5c5-f842-52d7-91bf-da2d5d8f2d21",
     "rev": 1,
     "title": "Münâcât",
