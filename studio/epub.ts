@@ -1,5 +1,5 @@
 import {metadataIssue} from '../src/bibliography'
-import {bytes,cover,editionStyle,fonts,imprint} from './edition'
+import {bytes,cover,editionStyle,fonts} from './edition'
 import {strFromU8,strToU8,unzipSync,zipSync,type Zippable} from 'fflate'
 import {assess,included} from './review'
 import type {Book,Block,Page} from './editor'
@@ -108,8 +108,8 @@ async function render(book:Book){
   const links=(id:string,t:string)=>'<li><a href="text.xhtml#'+id+'">'+t+'</a></li>'
   const coverImage=await cover(book)
   let body=''
-  const titlePage='<header class="ak-title" epub:type="titlepage"><div class="imprint">'+imprint+
-    '</div><h1 id="title">'+title+'</h1><p class="by">'+escape(book.author)+
+  const titlePage='<header class="ak-title" epub:type="titlepage">'+
+    '<h1 id="title">'+title+'</h1><p class="by">'+escape(book.author)+
     '</p><div class="genre">'+escape(book.genre)+'</div></header>'
   for(const {kind,id,text} of parts){
     const tag=kind==='chapter'?'h2':kind==='sub'?'h3':kind==='quote'?'blockquote':kind==='note'?'aside':kind==='verse'?'div':'p'
@@ -148,8 +148,8 @@ export async function createEdition(book:Book,id:string,rev:number,bundle=false)
   const opf=xml+'<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'+
     '<dc:identifier id="id">'+ident+'</dc:identifier><dc:title>'+r.title+'</dc:title><dc:creator>'+escape(book.author)+'</dc:creator><dc:language>tr</dc:language>'+
     '<dc:date>'+publicationYear+'</dc:date>'+
-    (/CC BY-SA/i.test(book.source)?'<dc:rights>'+escape(book.source.replace(/^Vikikaynak katkıda bulunanları · /,'Vikikaynak · '))+'</dc:rights>':'')+
-    '<dc:publisher>'+imprint+'</dc:publisher><dc:subject>'+escape(book.genre)+'</dc:subject>'+
+    (/CC BY-SA/i.test(book.source)?'<dc:rights>'+escape(book.source)+'</dc:rights>':'')+
+    '<dc:subject>'+escape(book.genre)+'</dc:subject>'+
     '<meta property="dcterms:modified">'+new Date().toISOString().slice(0,19)+'Z</meta></metadata><manifest>'+
     '<item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>'+
     '<item id="cover-page" href="cover.xhtml" media-type="application/xhtml+xml"/>'+
@@ -169,9 +169,9 @@ export async function createEdition(book:Book,id:string,rev:number,bundle=false)
   for(const f of fonts)files['EPUB/'+f.name+'.woff2']=bytes(f.data)
   const archive=zipSync(files)
   const base=id+'-'+rev
-  const {title,author,genre,source}=book
+  const {title,author,genre}=book
   const data=bundle?zipSync({[base+'.epub']:archive,[base+'.html']:strToU8(r.proof),
-    'entry.json':strToU8(JSON.stringify({id,rev,title,author,genre,source,publicationYear},null,2))}):archive
+    'entry.json':strToU8(JSON.stringify({id,rev,title,author,genre,publicationYear},null,2))}):archive
   return {data,html:r.proof,cover:r.coverImage}
 }
 export async function exportBook(book:Book,id:string,rev:number,bundle=false){

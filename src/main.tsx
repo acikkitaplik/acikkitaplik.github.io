@@ -183,13 +183,7 @@ function Library({route,id}:{route:string;id?:string}) {
             <p>
               Özgün Türkçe metinleri akışkan EPUB olarak hazırlıyoruz.
             </p>
-            <details>
-              <summary>Kaynaklar ve lisanslar</summary>
-              <p>Vikikaynak katkıda bulunanlarının metinleri <a className="ref" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> kapsamında yeniden biçimlendirildi. Açıklama notları çıkarıldı.</p>
-              <ul>{books.filter(b=>b.sourceUrl).map(b=><li key={b.id}>
-                <a className="ref" href={b.sourceUrl}>{b.title}</a> · {b.source.includes('CC BY-SA')?'Vikikaynak':'Sabahattin Ali Dijital Külliyatı'}
-              </li>)}</ul>
-            </details>
+            <a className="ref" href="./licenses.html">Lisans bilgileri</a>
           </section>
         ) : (
           <>

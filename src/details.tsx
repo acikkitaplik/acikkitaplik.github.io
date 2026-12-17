@@ -3,8 +3,8 @@ import type {Bibliography} from './bibliography'
 import {ReportError} from './report-error'
 
 export type BookEntry=Bibliography & {
-  id:string; rev:number; title:string; author:string; genre:string; source:string;
-  slug?:string; cover?:boolean; notice?:string; sourceUrl?:string; words?:number; workId?:string
+  id:string; rev:number; title:string; author:string; genre:string;
+  slug?:string; cover?:boolean; words?:number; workId?:string
 }
 export const workKey=(b:BookEntry)=>b.workId || b.author.trim()+'|'+b.title.trim()
 export const bookLink=(b:BookEntry)=>'#/kitap/'+encodeURIComponent(b.slug||b.id)
@@ -82,14 +82,13 @@ export function BookPage({book,files,saved,toggle}:{book:BookEntry;files:BookEnt
         <section>
           <h2>Dijital baskılar</h2>
           {files.map(f=><div className="digital" key={f.id}>
-            <div><strong>Açık Kitaplık {f.publicationYear}</strong>
+            <div><strong>Dijital baskı {f.publicationYear}</strong>
               <small>EPUB 3 · Sürüm {f.rev}{f.words?' · '+f.words.toLocaleString('tr')+' kelime':''}</small></div>
             <div className="actions">
               <a className="btn primary" href={'#/oku/'+f.id}><BookOpen/>Oku</a>
               <a className="btn" download={f.title+'.epub'} href={'./books/'+f.id+'-'+f.rev+'.epub'}><Download/>EPUB indir</a>
             </div>
           </div>)}
-          {book.notice&&<p className="muted">{book.notice}</p>}
         </section>
         <section><h2>Yazar hakkında</h2>
           {author&&<p>{author.bio}</p>}
