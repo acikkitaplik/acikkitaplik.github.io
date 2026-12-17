@@ -1,5 +1,30 @@
 [
   {
+    "id": "42c8e868-3c95-57d6-b6c2-0f392d354d26",
+    "rev": 1,
+    "title": "Seyfi Baba",
+    "slug": "seyfi-baba",
+    "firstYear": "1908",
+    "publicationYear": "2026",
+    "genre": "Şiir",
+    "author": "Mehmet Âkif Ersoy",
+    "sourceUrl": "https://tr.wikisource.org/w/index.php?oldid=141991",
+    "source": "Vikikaynak katkıda bulunanları · https://tr.wikisource.org/w/index.php?oldid=141991 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Şiir yeniden dizildi, yazım ve noktalama düzenlendi. Sayfa başlıkları ve açıklama notları alınmadı.",
+    "notice": "Tek şiir. Referans baskı: Mehmet Âkif Ersoy, Safahat, Ötüken Neşriyat, 2026 (ISBN 9786254080821).",
+    "editions": [
+      {
+        "title": "Safahat",
+        "publisher": "Ötüken Neşriyat",
+        "year": "2026",
+        "isbn": "9786254080821",
+        "url": "https://otuken.com.tr/kitap/safahat-705747",
+        "role": "reference"
+      }
+    ],
+    "words": 755,
+    "cover": true
+  },
+  {
     "id": "153f78cb-7de5-52e5-91f4-43683567b739",
     "rev": 1,
     "title": "Küfe",
